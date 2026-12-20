@@ -25,7 +25,7 @@ fn retain_object(obj: SwiftObject&) -> ArcResult {
     if obj.deiniting || obj.strong <= 0 {
         return ArcResult { ok: false, rc: 1, strong_after: obj.strong };
     }
-    if !core::can_retain(obj.strong, obj.deiniting, obj.max_rc) {
+    if !core::within_rc_limit(obj.strong, obj.max_rc) {
         return ArcResult { ok: false, rc: 2, strong_after: obj.strong };
     }
     obj.strong += 1;
