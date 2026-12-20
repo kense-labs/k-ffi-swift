@@ -1,4 +1,4 @@
-namespace core;
+namespace ffi_swift_core;
 
 import std;
 
