@@ -1,6 +1,6 @@
 # k-ffi-swift
 
-K1038 · 对象引用适配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1038 · 对象引用适配 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Swift ARC 对象引用适配器，拒绝保留处于析构中（deiniting）或已释放对象，并追踪强引用计数。
 
@@ -11,7 +11,7 @@ Swift ARC 对象引用适配器，拒绝保留处于析构中（deiniting）或�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ffi_swift;`：
 
 ```sh
-k add kense-labs/k-ffi-swift --version "^0.1.0"
+k add kense-labs/k-ffi-swift --version "^0.1.1"
 k lock
 k audit
 ```
