@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `440b1f2fee596ab7ec557a87331ebbbc34d214ff`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `0b105296d4448e8b662ca126c63ff0b2b97f94df`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Swift ARC 对象引用适配器，拒绝保留处于析构中（deiniting）或已释放对象，并追踪强引用计数。
 - [独立判据及枚举](model.k) 生成 20 个观察值，期望为真的有 4 个，为假的有 16 个。
 - 输入边界为对象强计数 0..4 与 deiniting 状态共 30 组 ARC 保留与释放校验。
