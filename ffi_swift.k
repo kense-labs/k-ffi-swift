@@ -15,13 +15,13 @@ struct ArcResult {
     strong_after: i64  = 0,
 }
 
-fn swift_diagnostic(rc: i64) -> const u8[:] {
+inline fn swift_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "cannot retain deinitialized or deiniting Swift object"; }
     return "ARC strong reference count overflow";
 }
 
-fn retain_object(obj: SwiftObject&) -> ArcResult {
+inline fn retain_object(obj: SwiftObject&) -> ArcResult {
     if obj.deiniting || obj.strong <= 0 {
         return ArcResult { ok: false, rc: 1, strong_after: obj.strong };
     }
@@ -32,7 +32,7 @@ fn retain_object(obj: SwiftObject&) -> ArcResult {
     return ArcResult { ok: true, rc: 0, strong_after: obj.strong };
 }
 
-fn release_object(obj: SwiftObject&) -> i64 {
+inline fn release_object(obj: SwiftObject&) -> i64 {
     if obj.strong <= 0 { return 1; }
     obj.strong -= 1;
     if obj.strong == 0 { obj.deiniting = true; }
